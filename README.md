@@ -1,46 +1,124 @@
-# 🚗 Vehicle Cost Tracker
+<div align="center">
 
-A comprehensive Flutter application for managing vehicle maintenance costs, fuel expenses, and service records. Track everything about your car in one place with multi-language support and customizable settings.
+<img src="assets/logo.png" alt="Vehicle Cost Tracker Logo" width="96" />
 
-## 📱 Features
+# Vehicle Cost Tracker
 
-### Core Functionality
-- **🏠 Garage Management** - Add, edit, and delete multiple vehicles
-- **⛽ Refueling Log** - Track fuel consumption and costs with monthly statistics
-- **🔧 Service Log** - Record maintenance and repairs with detailed information
-- **🚨 Maintenance Reminders** - Get notified when services are due (km-based and time-based)
-- **📊 Statistics & Analytics** - View monthly and all-time cost breakdowns
+**A dark-themed Flutter app for tracking fuel expenses, service history, and maintenance schedules across all your vehicles — offline and in 5 languages.**
 
-### User Experience
-- **🌍 Multi-Language Support** - English, Hungarian, German, Serbian, Russian
-- **💱 Customizable Currency** - USD, EUR, HUF, GBP, RSD, RUB
-- **📏 Flexible Units** - Kilometers or Miles, Liters or Gallons
-- **⚙️ Quick Presets** - One-tap country-specific settings
-- **🎨 Dark Theme** - Modern Material 3 design with dark mode
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-%5E3.9.2-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## 🛠️ Technical Stack
+<br />
 
-### Architecture & Patterns
-- **MVVM Architecture** - Clean separation of concerns
-- **Provider Package** - State management solution
-- **Repository Pattern** - Data access layer abstraction
+<img src="docs/showcase.jpg" alt="Vehicle Cost Tracker App Showcase — Home, Refueling Log, and Maintenance Reminders" width="100%" />
 
-### Frontend
-- **Flutter 3.x**
-- **Material Design 3**
-- **Provider 6.x** - State management
-- **Intl** - Internationalization and localization
+</div>
 
-### Data & Storage
-- **JSON Serialization** - Model to JSON conversion
-- **File-based Storage** - Local device storage using `path_provider`
-- **DateTime Handling** - ISO 8601 date format
+---
+
+## Features
+
+### Core Tracking
+- **Multi-Vehicle Garage** — Add, view, edit, and delete vehicles with make, model, year, odometer reading, color, license plate, engine type, and optional chassis number. Includes built-in brand logos for Audi, BMW, Citroën, Ford, Mercedes-Benz, Opel, Peugeot, Renault, Škoda, and Volkswagen.
+- **Refueling Log** — Log fuel quantity and price per unit with automatic total cost calculation. Browse monthly history with a 2×2 statistics summary (monthly cost, all-time total, average per fill, and monthly fuel volume).
+- **Service Log** — Record repairs and maintenance across 13 service types (oil change, air/pollen/fuel filters, spark plugs, front & rear brake pads, brake fluid, coolant, clutch, timing/control belt, technical exam, or custom unique services) with a unified chronological feed of services and refuels.
+- **Maintenance Reminders** — Tracks both **distance-based** and **time-based** service intervals with urgency progress bars and clear visual status indicators:
+  - **Overdue** (`≥ 100%`)
+  - **Upcoming** (`≥ 80%`)
+  - **Pending / OK** (`< 80%`)
+
+### Customization & Localization
+- **5 Languages** — English (`en`), Hungarian (`hu`), German (`de`), Serbian (`sr`), and Russian (`ru`) via Flutter `gen-l10n` (`.arb` files).
+- **Currencies** — `USD ($)`, `EUR (€)`, `HUF (Ft)`, `GBP (£)`, `RSD (din)`, and `RUB (₽)`.
+- **Units** — Switch between kilometers (`km`) / miles (`mi`) and liters (`L`) / gallons (`gal`).
+- **Quick Presets** — One-tap regional configuration presets for Hungary, USA, Germany, UK, Serbia, and Russia.
+- **Offline-First & Dark Mode** — Material 3 dark theme with all vehicle data persisted locally as JSON via `path_provider` — no account or internet connection required.
+
+---
+
+## Getting Started
+
+### Prerequisites
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (compatible with Dart SDK `^3.9.2`)
+- Android Studio / Xcode (for running on an emulator, simulator, or physical device)
+
+### Installation
+
+```bash
+git clone https://github.com/D0M1N1Kx/Vehicle-Cost-Tracker.git
+cd Vehicle-Cost-Tracker
+flutter pub get
+flutter gen-l10n
+flutter run
+```
+
+### Build for Release
+
+```bash
+# Android APK
+flutter build apk --release
+
+# iOS
+flutter build ios --release
+```
+
+### Run Tests
+
+```bash
+flutter test
+```
+
+---
+
+## Architecture
+
+The project follows the **MVVM (Model–View–ViewModel)** pattern paired with **Provider** for state management and a lightweight **Repository** layer for local JSON file persistence (`datas.json` via `path_provider`).
+
+```text
+Page / Widget (View)  ──►  ViewModel (ChangeNotifier / Provider)  ──►  Repository  ──►  Local JSON Storage
+```
+
+### Tech Stack
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Flutter (Material Design 3, Dark Theme) |
+| Language | Dart `^3.9.2` |
+| State Management | `provider` `^6.1.5+1` |
+| Local Storage | `path_provider` `^2.1.5` (JSON files) |
+| Localization | `flutter_localizations` & `intl` `^0.20.2` |
+| App Icons | `flutter_launcher_icons` `^0.14.4` |
 
 ### Project Structure
-```
+
+```text
 lib/
-├── main.dart                 # App entry point
-├── pages/                    # UI Pages
+├── main.dart                     # App entry point, Material 3 theme & localization setup
+├── l10n/                         # ARB translation files & generated AppLocalizations
+│   ├── app_en.arb
+│   ├── app_hu.arb
+│   ├── app_de.arb
+│   ├── app_sr.arb
+│   └── app_ru.arb
+├── models/                       # Data models with JSON serialization
+│   ├── vehicle.dart
+│   ├── refuel.dart
+│   ├── service.dart
+│   ├── service_type.dart
+│   ├── maintenance_reminder.dart
+│   ├── settings.dart
+│   └── field_type.dart
+├── services/                     # Local file persistence (Repository pattern)
+│   ├── vehicle_repository.dart
+│   └── settings_repository.dart
+├── viewmodels/                   # ChangeNotifier ViewModels
+│   ├── garage_view_model.dart
+│   ├── refueling_view_model.dart
+│   ├── service_view_model.dart
+│   ├── maintenance_reminder_view_model.dart
+│   └── settings_view_model.dart
+├── pages/                        # App screens
 │   ├── main_page.dart
 │   ├── garage_page.dart
 │   ├── vehicle_detail_page.dart
@@ -50,232 +128,55 @@ lib/
 │   ├── service_log_page.dart
 │   ├── maintenance_reminder_page.dart
 │   └── settings_page.dart
-├── viewmodels/              # MVVM ViewModels
-│   ├── garage_view_model.dart
-│   ├── refueling_view_model.dart
-│   ├── service_view_model.dart
-│   ├── maintenance_reminder_view_model.dart
-│   └── settings_view_model.dart
-├── models/                  # Data Models
-│   ├── vehicle.dart
-│   ├── refuel.dart
-│   ├── service.dart
-│   ├── maintenance_reminder.dart
-│   ├── service_type.dart
-│   ├── settings.dart
-│   └── field_type.dart
-├── services/               # Data Access Layer
-│   ├── vehicle_repository.dart
-│   └── settings_repository.dart
-├── widgets/                # Reusable UI Components
-│   ├── button_card.dart
-│   ├── custom_input_field.dart
-│   ├── empty_garage.dart
-│   ├── month_selector.dart
-│   ├── vehicle_list.dart
-│   ├── service_list_tile.dart
-│   ├── add_service_dialog.dart
-│   └── vehicle_selector_dialog.dart
-└── l10n/                   # Localization
-    ├── app_localizations.dart
-    ├── app_localizations_en.dart
-    ├── app_localizations_hu.dart
-    ├── app_localizations_de.dart
-    ├── app_localizations_sr.dart
-    └── app_localizations_ru.dart
+└── widgets/                      # Reusable UI components
+    ├── button_card.dart
+    ├── custom_input_field.dart
+    ├── empty_garage.dart
+    ├── month_selector.dart
+    ├── service_list_tile.dart
+    ├── vehicle_list.dart
+    ├── add_service_dialog.dart
+    └── vehicle_selector_dialog.dart
 ```
-
-## 📋 Key Models
-
-### Vehicle
-```dart
-class Vehicle {
-  final int id;
-  final String brand;
-  final String modell;
-  final int km;
-  final String color;
-  final String licensePlate;
-  final int year;
-  final String? engine;
-  final String? chassisNumber;
-  final List<Refuel>? refuels;
-  final List<Service>? services;
-}
-```
-
-### Refuel
-Track every fuel purchase with automatic cost calculation:
-- Fuel quantity
-- Price per unit
-- Total cost
-- Date
-
-### Service
-Log maintenance work with details:
-- Service type (Oil Change, Filter replacement, etc.)
-- Cost
-- Date
-- Kilometer reading at service
-
-### Maintenance Reminder
-Intelligent reminder system:
-- Tracks overdue services
-- Time-based (days) and km-based intervals
-- Urgency percentage indicator
-- Visual status (Overdue, Upcoming, Pending)
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Flutter 3.0+
-- Dart 3.0+
-- Android SDK or iOS SDK
-
-### Installation
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/D0M1N1Kx/Vehicle-Cost-Tracker.git
-cd vehicle-cost-tracker
-```
-
-2. **Get dependencies**
-```bash
-flutter pub get
-```
-
-3. **Run the app**
-```bash
-flutter run
-```
-
-### For Release Build
-```bash
-# Android
-flutter build apk
-
-# iOS
-flutter build ios
-```
-
-## 📖 Usage Guide
-
-### Adding a Vehicle
-1. Open the app and tap **Garage**
-2. Click the **+** button
-3. Fill in vehicle details (brand, model, year, engine, color, license plate)
-4. Optionally add chassis number
-5. Tap **Save**
-
-### Logging Fuel
-1. From Main Page, tap **Refueling Log**
-2. Select vehicle if you have multiple
-3. Enter fuel quantity and price
-4. Cost is calculated automatically
-5. View monthly statistics and history
-
-### Recording Services
-1. Tap **Service Log** from Main Page
-2. Click **+ New Service**
-3. Select service type from dropdown
-4. Enter cost and current kilometer reading
-5. View combined service and refuel history
-
-### Maintenance Reminders
-1. Tap **Maintenance Reminder**
-2. View all scheduled services
-3. See urgency status:
-   - 🔴 **Overdue** - Service past due date/km
-   - 🟠 **Upcoming** - Service due soon
-   - 🟢 **Pending** - Service not yet due
-
-### Settings
-Customize app behavior:
-- **Language** - Switch between 5 languages
-- **Currency** - Select your currency
-- **Distance Unit** - Kilometers or Miles
-- **Fuel Unit** - Liters or Gallons
-- **Quick Presets** - One-tap country settings
-
-## 🧠 Architecture Highlights
-
-### MVVM Pattern
-Each screen has a corresponding ViewModel:
-- **View** - Flutter UI (Pages and Widgets)
-- **ViewModel** - Business logic and state management
-- **Model** - Data classes with JSON serialization
-
-Example Flow:
-```
-UI (Page) → ViewModel (Provider) → Repository → File Storage
-   ↑                                              ↓
-   └──────────────────── JSON Data ──────────────┘
-```
-
-### Provider State Management
-- `ChangeNotifier` for reactive updates
-- `Consumer` widgets for listening to changes
-- `context.read()` for one-time access
-- `context.watch()` for reactive rebuilds
-
-### Repository Pattern
-Abstraction of data access:
-- `VehicleRepository` - Vehicle CRUD operations
-- `SettingsRepository` - User preferences storage
-- Separated from UI logic
-- Easy to test and swap implementations
-
-## 🌐 Localization
-
-Supports 5 languages with full translations:
-- 🇬🇧 English
-- 🇭🇺 Hungarian (Magyar)
-- 🇩🇪 German (Deutsch)
-- 🇷🇸 Serbian (Srbija)
-- 🇷🇺 Russian (Русский)
-
-All strings are managed in `app_*.arb` files and generated as Dart code.
-
-## 🔮 Future Enhancements
-
-- [ ] Export/Import data (CSV, PDF)
-- [ ] Cloud sync with Firebase
-- [ ] More detailed statistics and charts
-- [ ] Reminders with push notifications
-- [ ] Receipt photo storage
-- [ ] Dark/Light theme toggle
-- [ ] Custom service types
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
-
-## 👨‍💻 Author
-
-Created in 2 months as a learning project for Flutter development.
-
-**Key Technologies Learned:**
-- Flutter & Dart
-- MVVM Architecture
-- Provider State Management
-- JSON Data Handling
-- Localization Systems
-- File-based Storage
-- Complex UI Components
-
-## 📞 Support
-
-If you have any questions or issues, please open an issue on GitHub.
 
 ---
 
-**Happy tracking! 🚗💨**
+## Usage Overview
+
+1. **Add a Vehicle** — Open **Garage**, tap **+**, and enter your vehicle's details.
+2. **Log Refuels** — Open **Refueling Log**, enter fuel quantity and unit price, and save. Monthly statistics update automatically.
+3. **Track Services** — Open **Service Log**, tap **+ New service log**, pick a service type, enter the cost and odometer reading, and review the combined service & refuel timeline.
+4. **Check Reminders** — Open **Maintenance reminder** to see overdue, upcoming, and pending maintenance tasks with progress bars.
+5. **Configure Preferences** — Open **Settings** to change language, currency, units, or apply a country preset in one tap.
+
+---
+
+## Roadmap
+
+- [ ] Export / import vehicle data (CSV, PDF)
+- [ ] Charts and richer cost analytics
+- [ ] Local push notifications for upcoming maintenance
+- [ ] Receipt photo attachments
+- [ ] Light / dark theme toggle
+- [ ] Custom user-defined service types
+- [ ] Optional cloud backup & sync
+
+---
+
+## Contributing
+
+Contributions are welcome! Feel free to open an issue or submit a pull request:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m "Add your feature"`)
+4. Push to the branch (`git push origin feature/your-feature`)
+5. Open a Pull Request
+
+---
+
+## License
+
+This project is open source and licensed under the [MIT License](LICENSE).
+
+Created by [D0M1N1Kx](https://github.com/D0M1N1Kx).
